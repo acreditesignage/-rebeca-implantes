@@ -39,10 +39,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');i
     </form></div>`;
   const footer=document.querySelector('footer');
   if(footer)footer.before(section);else document.body.append(section);
-  const shortcut=document.createElement('a');
-  shortcut.href='#contato';shortcut.className='odontoflow-contact-shortcut';shortcut.textContent='Solicitar contato';
-  shortcut.setAttribute('aria-label','Abrir formulário de contato da clínica');
-  document.body.append(shortcut);
+  const whatsapp=document.createElement('a');
+  whatsapp.href='https://wa.me/5522992152206';
+  whatsapp.className='whatsapp-float';
+  whatsapp.dataset.track='cta_whatsapp';
+  whatsapp.setAttribute('aria-label','Falar com a Dra. Rebeca pelo WhatsApp');
+  whatsapp.innerHTML='<svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="M16 3.5a12.45 12.45 0 0 0-10.7 18.8L3.7 28.5l6.4-1.7A12.45 12.45 0 1 0 16 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.4 9.7c-.3-.6-.6-.6-.9-.6-.7 0-1.7.4-2.1 1.4-.8 1.8.3 4 1.7 5.8 1.6 2 3.6 3.6 6.4 4.5 1 .3 2.1.5 3.1.2.9-.3 1.8-1.4 1.8-2.4 0-.3-.2-.4-.5-.5l-2.5-1.2c-.4-.2-.6-.2-.9.2l-.9 1c-.2.3-.4.3-.8.1-1.7-.8-3.1-2-4-3.6-.2-.4-.2-.5.1-.8l.7-.9c.2-.2.2-.5.1-.8l-1.3-2.4Z" fill="currentColor"/></svg>';
+  document.body.append(whatsapp);
   const form=section.querySelector('form'),result=section.querySelector('[role="status"]'),button=form.querySelector('button');
   let requestId=crypto.randomUUID(),pending=false,previousPayload='';
   form.addEventListener('submit',async event=>{
