@@ -19,5 +19,6 @@
 .odontoflow-contact button:disabled{opacity:.6;cursor:wait}
 .odontoflow-contact-result{font-size:14px;margin-bottom:0}
 .odontoflow-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.odontoflow-contact-shortcut{position:fixed;left:18px;bottom:18px;z-index:50;padding:12px 18px;background:#315f55;color:white!important;border:1px solid #71978a;border-radius:40px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0002;text-decoration:none}
-@media(max-width:700px){.odontoflow-contact{padding:40px 18px}.odontoflow-contact-inner{grid-template-columns:1fr;gap:20px}.odontoflow-contact form{padding:20px}.odontoflow-contact-shortcut{font-size:12px;padding:10px 14px;bottom:14px;left:12px}}
+.whatsapp-float{position:fixed;right:18px;bottom:18px;right:calc(18px + env(safe-area-inset-right, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:50;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#087b47;color:#fff;text-decoration:none;box-shadow:0 4px 16px #0004}
+.whatsapp-float:hover{background:#06633a}.whatsapp-float:focus-visible{outline:3px solid #142b22;outline-offset:3px}
+@media(max-width:700px){.odontoflow-contact{padding:40px 18px}.odontoflow-contact-inner{grid-template-columns:1fr;gap:20px}.odontoflow-contact form{padding:20px}}

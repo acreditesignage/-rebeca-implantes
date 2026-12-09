@@ -10,7 +10,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   const domain='https://drarebecamaral.com.br';
   const whatsapp='5522992152206';
   const formattedWhatsapp='(22) 99215-2206';
-  const assetVersion='odontoflow-20261010';
+  const assetVersion='whatsapp-20261209';
   const pages=[
     ['index.html',domain+'/'],
     ['implante-dentario-rio-das-ostras/index.html',domain+'/implante-dentario-rio-das-ostras/'],
@@ -87,6 +87,10 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   assert(styles.includes('@media (prefers-reduced-motion:reduce)'),'Reduced-motion accessibility styles missing');
 
   const app=fs.readFileSync('assets/app.js','utf8');
+  assert(app.includes("whatsapp.href='https://wa.me/"+whatsapp+"'"),'Floating button must open the current WhatsApp');
+  assert(app.includes('Falar com a Dra. Rebeca pelo WhatsApp') && app.includes('<svg'),'Floating icon must have an accessible name and visible symbol');
+  assert(!app.includes('Solicitar contato') && !styles.includes('odontoflow-contact-shortcut'),'Old floating contact shortcut must be removed');
+  assert(/\.whatsapp-float\{[^}]*position:fixed;right:18px;bottom:18px;/.test(styles),'WhatsApp icon must be fixed at bottom right');
   assert(app.includes('IntersectionObserver'),'Scroll reveal observer missing');
   assert(app.includes('prefers-reduced-motion'),'Motion preference handling missing');
 
