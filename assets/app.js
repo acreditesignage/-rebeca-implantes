@@ -31,7 +31,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');i
       <label for="contact-name">Seu nome</label><input id="contact-name" name="name" autocomplete="name" required minlength="2" maxlength="100">
       <label for="contact-phone">Telefone com DDD</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="(22) 99999-9999" required maxlength="30">
       <div class="odontoflow-contact-options"><div><label for="contact-treatment">Interesse</label><select id="contact-treatment" name="treatment"><option>Implante dentário</option><option>Cirurgia de siso</option><option>Outro atendimento</option></select></div>
-      <div><label for="contact-unit">Unidade</label><select id="contact-unit" name="unit"><option>Ainda não sei</option><option>Centro</option><option>Cidade Praiana</option></select></div></div>
+      <div><p>Unidade: <strong>Cidade Praiana</strong></p></div></div>
       <label for="contact-message">Sua mensagem</label><textarea id="contact-message" name="message" rows="3" required minlength="2" maxlength="1500" placeholder="Como podemos ajudar?"></textarea>
       <div class="odontoflow-honeypot" aria-hidden="true"><label for="contact-company">Empresa</label><input id="contact-company" name="company" tabindex="-1" autocomplete="off"></div>
       <label class="odontoflow-consent"><input name="consent" type="checkbox" required> Autorizo a clínica a usar estes dados para retornar meu pedido de contato.</label>
@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');i
     event.preventDefault();
     if(pending||!form.reportValidity())return;
     const fields=new FormData(form);
-    const data={name:fields.get('name'),phone:fields.get('phone'),treatment:fields.get('treatment'),unit:fields.get('unit'),
+    const data={name:fields.get('name'),phone:fields.get('phone'),treatment:fields.get('treatment'),unit:'Cidade Praiana',
       message:fields.get('message'),company:fields.get('company'),consent:fields.get('consent')==='on',
       page:location.pathname.slice(0,225)+
         (new URLSearchParams(location.search).get('utm_source')?.toLowerCase()==='tiktok'?'?utm_source=tiktok':'')};

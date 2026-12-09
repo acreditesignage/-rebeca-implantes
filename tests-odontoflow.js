@@ -29,6 +29,7 @@ const {once}=require('node:events');
    assert.equal((await fetch(base+'/api/odontoflow/contact')).status,200);
    assert.equal((await post(data)).status,200);
    assert.equal(forwarded.length,1);assert.equal(forwarded[0].body.phone,'5522999991111');
+   assert.equal(forwarded[0].body.unit,'Cidade Praiana','Legacy clients must route to the active clinic');
    assert.equal(forwarded[0].origin,'https://drarebecamaral.com.br');
    assert.equal((await post({...data,consent:false})).status,400);
    assert.equal((await post({...data,company:'spam'})).status,400);
