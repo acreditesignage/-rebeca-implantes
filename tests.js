@@ -10,7 +10,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   const domain='https://drarebecamaral.com.br';
   const whatsapp='5522992152206';
   const formattedWhatsapp='(22) 99215-2206';
-  const assetVersion='whatsapp-20261209';
+  const assetVersion='cidade-praiana-20261209';
   const pages=[
     ['index.html',domain+'/'],
     ['implante-dentario-rio-das-ostras/index.html',domain+'/implante-dentario-rio-das-ostras/'],
@@ -22,7 +22,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   const files=[...pages.map(([f])=>f),'assets/styles.css','assets/app.js','server.js','robots.txt','sitemap.xml','favicon.svg'];
   for(const f of files)assert(fs.existsSync(f),'Missing '+f);
 
-  const expected=['CRO-RJ 55986',whatsapp,'Cidade Praiana','Centro — Rio das Ostras, RJ'];
+  const expected=['CRO-RJ 55986',whatsapp,'Cidade Praiana','Rua Santa Catarina, 619'];
   for(const [f,canonical] of pages){
     const html=fs.readFileSync(f,'utf8');
     for(const value of expected)assert(html.includes(value),`${f} missing ${value}`);
@@ -91,6 +91,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   assert(app.includes('Falar com a Dra. Rebeca pelo WhatsApp') && app.includes('<svg'),'Floating icon must have an accessible name and visible symbol');
   assert(!app.includes('Solicitar contato') && !styles.includes('odontoflow-contact-shortcut'),'Old floating contact shortcut must be removed');
   assert(/\.whatsapp-float\{[^}]*position:fixed;right:18px;bottom:18px;/.test(styles),'WhatsApp icon must be fixed at bottom right');
+  assert(!app.includes('contact-unit') && app.includes("unit:'Cidade Praiana'"),'Contact form must route only to Cidade Praiana');
   assert(app.includes('IntersectionObserver'),'Scroll reveal observer missing');
   assert(app.includes('prefers-reduced-motion'),'Motion preference handling missing');
 
@@ -112,6 +113,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   for(const value of [whiteningUrl,'index,follow','/assets/styles.css?v='+assetVersion,'/assets/app.js?v='+assetVersion,'CRO-RJ 55986',whatsapp,'Cidade Praiana','moldeira'])assert(whitening.includes(value),'Whitening page missing '+value);
   for(const [file] of [...pages,['clareamento-dental-rio-das-ostras/index.html']]){
     const html=fs.readFileSync(file,'utf8');
+    assert(html.includes('Rua Santa Catarina, 619') && !/Cidade Praiana e Centro|Duas unidades|Nova Igua[cç]|99243-5006/.test(html),file+' must advertise only the active clinic');
     const waLinks=[...html.matchAll(/https:\/\/wa\.me\/(\d+)(?:\?text=([^"<>]+))?/g)];
     assert(waLinks.length>0 && waLinks.every(([,number,message])=>number===whatsapp && !/avaliação/i.test(decodeURIComponent(message||''))),file+' has an outdated WhatsApp link');
     assert(html.includes(formattedWhatsapp) && !/(?:98818-7903|99923-4261|5522988187903|5522999234261)/.test(html),file+' must display only the current contact');

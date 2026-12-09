@@ -52,7 +52,7 @@ async function websiteContact(req,res){
   if(quota.count>=20||(!contactLimits.has(ip)&&contactLimits.size>=10000))return contactJson(res,429,{error:'contact_limit'});
   quota.count++;contactLimits.set(ip,quota);
   const payload={requestId:body.requestId||randomUUID(),name:body.name.trim(),phone:normalized,
-    treatment:body.treatment,unit:body.unit,message:body.message.trim(),page:body.page,consent:true,company:''};
+    treatment:body.treatment,unit:'Cidade Praiana',message:body.message.trim(),page:body.page,consent:true,company:''};
   try{
     const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://drarebecamaral.com.br'},
       body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
