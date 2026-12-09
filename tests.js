@@ -8,6 +8,8 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 
 (async()=>{
   const domain='https://drarebecamaral.com.br';
+  const whatsapp='5522992152206';
+  const formattedWhatsapp='(22) 99215-2206';
   const assetVersion='odontoflow-20261010';
   const pages=[
     ['index.html',domain+'/'],
@@ -20,7 +22,7 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   const files=[...pages.map(([f])=>f),'assets/styles.css','assets/app.js','server.js','robots.txt','sitemap.xml','favicon.svg'];
   for(const f of files)assert(fs.existsSync(f),'Missing '+f);
 
-  const expected=['CRO-RJ 55986','5522988187903','Cidade Praiana','Centro — Rio das Ostras, RJ'];
+  const expected=['CRO-RJ 55986',whatsapp,'Cidade Praiana','Centro — Rio das Ostras, RJ'];
   for(const [f,canonical] of pages){
     const html=fs.readFileSync(f,'utf8');
     for(const value of expected)assert(html.includes(value),`${f} missing ${value}`);
@@ -69,7 +71,8 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   assert(home.includes('Rua Santa Catarina, 619'),'CardioMed address missing');
   assert(home.includes('2º andar'),'CardioMed floor missing');
   assert(home.includes('Forte Farma'),'CardioMed location reference missing');
-  assert(home.includes('(22) 99923-4261'),'CardioMed phone missing');
+  assert(home.includes(formattedWhatsapp),'Dra. Rebeca WhatsApp missing');
+  assert(home.includes('"telephone":"+55 22 99215-2206"'),'Dentist schema WhatsApp must match public contact');
 
   // Premium visual system: preserve SEO/content while elevating hierarchy and motion.
   assert(home.includes('class="premium-trust"'),'Home missing premium trust strip');
@@ -102,8 +105,13 @@ function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 
   const whiteningUrl=domain+'/clareamento-dental-rio-das-ostras/';
   const whitening=fs.readFileSync('clareamento-dental-rio-das-ostras/index.html','utf8');
-  for(const value of [whiteningUrl,'index,follow','/assets/styles.css?v='+assetVersion,'/assets/app.js?v='+assetVersion,'CRO-RJ 55986','5522999234261','Cidade Praiana','moldeira'])assert(whitening.includes(value),'Whitening page missing '+value);
-  assert(!whitening.includes('5522988187903'),'Whitening page must use the Cidade Praiana WhatsApp');
+  for(const value of [whiteningUrl,'index,follow','/assets/styles.css?v='+assetVersion,'/assets/app.js?v='+assetVersion,'CRO-RJ 55986',whatsapp,'Cidade Praiana','moldeira'])assert(whitening.includes(value),'Whitening page missing '+value);
+  for(const [file] of [...pages,['clareamento-dental-rio-das-ostras/index.html']]){
+    const html=fs.readFileSync(file,'utf8');
+    const waLinks=[...html.matchAll(/https:\/\/wa\.me\/(\d+)(?:\?text=([^"<>]+))?/g)];
+    assert(waLinks.length>0 && waLinks.every(([,number,message])=>number===whatsapp && !/avaliação/i.test(decodeURIComponent(message||''))),file+' has an outdated WhatsApp link');
+    assert(html.includes(formattedWhatsapp) && !/(?:98818-7903|99923-4261|5522988187903|5522999234261)/.test(html),file+' must display only the current contact');
+  }
   assert(home.includes('/clareamento-dental-rio-das-ostras/'),'Home missing whitening link');
   assert(sitemap.includes(`<loc>${whiteningUrl}</loc>`),'Sitemap missing whitening URL');
 
