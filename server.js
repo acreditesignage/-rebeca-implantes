@@ -99,6 +99,17 @@ http.createServer((req,res)=>{
     res.writeHead(301,{Location:'/favicon.svg','Cache-Control':'public, max-age=86400'});
     return res.end();
   }
+  if(req.url.split('?')[0]==='/api/review-position-event'){
+    if(req.method!=='POST')return contactJson(res,405,{error:'method_not_allowed'});
+    if(req.headers.origin!=='https://drarebecamaral.com.br')return contactJson(res,403,{error:'invalid_origin'});
+    if(!String(req.headers['content-type']||'').startsWith('text/plain'))return contactJson(res,415,{error:'invalid_content_type'});
+    let raw='',size=0;
+    (async()=>{try{for await(const chunk of req){size+=chunk.length;if(size>128){contactJson(res,413,{error:'too_large'});req.resume();return}raw+=chunk.toString('utf8')}
+    const m=/^(top|bottom):(view|whatsapp)$/.exec(raw);if(!m)return contactJson(res,400,{error:'invalid_event'});
+    // Only anonymous experiment events; no IDs, IPs, health details, answers, names, or contact data are recorded here.
+    console.log('review_position_v1 '+m[1]+' '+m[2]);res.writeHead(204,{'Cache-Control':'no-store'});res.end();
+    }catch{if(!res.headersSent)contactJson(res,400,{error:'invalid_event'})}})();return;
+  }
   if(req.url.split('?')[0]==='/api/odontoflow/contact'){websiteContact(req,res).catch(()=>contactJson(res,503,{error:'unavailable'}));return;}
   const resolved=fileForRequest(req.url);
   if(resolved.status){res.writeHead(resolved.status);return res.end(resolved.status===400?'Bad request':'Forbidden')}
