@@ -81,7 +81,9 @@ const mimes={
 function fileForRequest(rawUrl){
   let pathname;
   try{pathname=decodeURIComponent(rawUrl.split('?')[0])}catch{return {status:400}}
-  if(pathname==='/')pathname='/index.html';
+  // One source of truth for the primary cinematic homepage; legacy home kept unlisted.
+  if(pathname==='/')pathname='/experiencia-implantes/index.html';
+  else if(pathname==='/site-anterior/'||pathname==='/site-anterior')pathname='/index.html';
   let file=path.resolve(root,'.'+pathname);
   if(!path.extname(file))file=path.join(file,'index.html');
   if(file!==root&&!file.startsWith(root+path.sep))return {status:403};
@@ -95,6 +97,12 @@ http.createServer((req,res)=>{
     return res.end();
   }
   if(req.url==='/health'){res.writeHead(200);return res.end('ok')}
+  const queryStart=req.url.indexOf('?');
+  const requestPath=queryStart===-1?req.url:req.url.slice(0,queryStart);
+  if((req.method==='GET'||req.method==='HEAD')&&['/experiencia-implantes','/experiencia-implantes/','/experiencia-implantes/index.html','/index.html'].includes(requestPath)){
+    res.writeHead(301,{Location:'/'+(queryStart===-1?'':req.url.slice(queryStart)),'Cache-Control':'no-cache'});
+    return res.end();
+  }
   if(req.url.split('?')[0]==='/favicon.ico'){
     res.writeHead(301,{Location:'/favicon.svg','Cache-Control':'public, max-age=86400'});
     return res.end();
@@ -122,7 +130,7 @@ http.createServer((req,res)=>{
       'X-Content-Type-Options':'nosniff',
       'Referrer-Policy':'strict-origin-when-cross-origin'
     };
-    if(host&&host!==officialHost)headers['X-Robots-Tag']='noindex, nofollow';
+    if((host&&host!==officialHost)||requestPath==='/site-anterior/'||requestPath==='/site-anterior')headers['X-Robots-Tag']='noindex, nofollow';
     res.writeHead(200,headers);
     res.end(data);
   });
