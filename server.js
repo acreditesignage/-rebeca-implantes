@@ -75,7 +75,8 @@ const mimes={
   '.ico':'image/x-icon',
   '.png':'image/png',
   '.jpg':'image/jpeg',
-  '.jpeg':'image/jpeg'
+  '.jpeg':'image/jpeg',
+  '.mp4':'video/mp4'
 };
 
 function fileForRequest(rawUrl){
@@ -118,6 +119,20 @@ http.createServer((req,res)=>{
     console.log('review_position_v1 '+m[1]+' '+m[2]);res.writeHead(204,{'Cache-Control':'no-store'});res.end();
     }catch{if(!res.headersSent)contactJson(res,400,{error:'invalid_event'})}})();return;
   }
+
+  if(req.url.split('?')[0]==='/api/implant-motion-event'){
+    if(req.method!=='POST')return contactJson(res,405,{error:'method_not_allowed'});
+    if(req.headers.origin!=='https://drarebecamaral.com.br')return contactJson(res,403,{error:'invalid_origin'});
+    if(!String(req.headers['content-type']||'').startsWith('text/plain'))return contactJson(res,415,{error:'invalid_content_type'});
+    let raw='',size=0;
+    (async()=>{try{
+      for await(const chunk of req){size+=chunk.length;if(size>128){contactJson(res,413,{error:'too_large'});req.resume();return}raw+=chunk.toString('utf8')}
+      const allowed=/^(?:implant_motion_view|implant_motion_play:manual|implant_motion_progress:(?:25|50|75)|implant_motion_complete:watched|implant_motion_cta_click|implant_map_(?:start|complete):motion_(?:watched|partial|not_played|unseen))$/;
+      if(!allowed.test(raw))return contactJson(res,400,{error:'invalid_event'});
+      // Fixed whitelist only: never log request headers, IP, IDs, or patient information.
+      console.log('implant_motion_v1 '+raw);res.writeHead(204,{'Cache-Control':'no-store'});res.end();
+    }catch{if(!res.headersSent)contactJson(res,400,{error:'invalid_event'})}})();return;
+  }
   if(req.url.split('?')[0]==='/api/odontoflow/contact'){websiteContact(req,res).catch(()=>contactJson(res,503,{error:'unavailable'}));return;}
   const resolved=fileForRequest(req.url);
   if(resolved.status){res.writeHead(resolved.status);return res.end(resolved.status===400?'Bad request':'Forbidden')}
@@ -131,6 +146,25 @@ http.createServer((req,res)=>{
       'Referrer-Policy':'strict-origin-when-cross-origin'
     };
     if((host&&host!==officialHost)||requestPath==='/site-anterior/'||requestPath==='/site-anterior')headers['X-Robots-Tag']='noindex, nofollow';
+
+    if(ext==='.mp4'){
+      headers['Accept-Ranges']='bytes';headers['Content-Length']=data.length;
+      const requested=req.headers.range;
+      if(requested){
+        const match=/^bytes=(\d*)-(\d*)$/.exec(requested);
+        let start,end;
+        if(match&&(match[1]||match[2])){
+          if(!match[1]){const suffix=Number(match[2]);if(Number.isSafeInteger(suffix)&&suffix>0){start=Math.max(0,data.length-suffix);end=data.length-1}}
+          else{start=Number(match[1]);end=match[2]?Math.min(Number(match[2]),data.length-1):data.length-1}
+        }
+        if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=data.length||end<start){
+          headers['Content-Range']='bytes */'+data.length;headers['Content-Length']=0;res.writeHead(416,headers);return res.end();
+        }
+        const chunk=data.subarray(start,end+1);headers['Content-Range']='bytes '+start+'-'+end+'/'+data.length;headers['Content-Length']=chunk.length;
+        res.writeHead(206,headers);return res.end(req.method==='HEAD'?undefined:chunk);
+      }
+      if(req.method==='HEAD'){res.writeHead(200,headers);return res.end()}
+    }
     res.writeHead(200,headers);
     res.end(data);
   });

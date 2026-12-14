@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node tests.js && node tests-clinicorp.js && node tests-odontoflow.js"
+    "test": "node tests.js && node tests-clinicorp.js && node tests-odontoflow.js && node tests-motion.js"
   },
   "engines": {
     "node": ">=18"

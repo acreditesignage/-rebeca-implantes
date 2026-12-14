@@ -130,6 +130,17 @@ main section[id],#mapa,#conteudo{scroll-margin-top:18px}
 .arrival-motion figcaption{width:min(100%,320px);display:flex;align-items:center;justify-content:space-between;gap:10px;color:#526b5e;font-size:11px;line-height:1.4}
 .arrival-motion button{border:0;background:none;color:#315f48;padding:8px 0;min-height:36px;font:650 12px/1.3 var(--sans);text-align:right;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.arrival-motion-frame,.arrival-motion figcaption{width:min(100%,290px)}}
+
+/* Implant motion: manual playback, contained portrait layout, readable fallback. */
+.implant-motion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"intro media" "steps media";align-items:start;gap:18px clamp(22px,5vw,56px);margin:36px 0 0;padding:clamp(20px,4vw,42px);border:1px solid #cbd8ca;border-radius:22px;background:#fffdf8;color:var(--ink)}
+.implant-motion .motion-intro{grid-area:intro;min-width:0}.implant-motion .motion-intro h2{font-size:clamp(32px,4.3vw,49px);margin-bottom:16px}.implant-motion .motion-intro .lead{margin-bottom:0;color:#486553}
+.implant-motion .motion-media{grid-area:media;width:min(100%,300px);justify-self:center;min-width:0}.implant-motion .motion-frame{aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #cbd8ca;border-radius:14px;background:#e7eee5}
+.implant-motion video,.implant-motion .motion-poster-fallback{width:100%;height:100%;display:block;object-fit:contain}.implant-motion video:focus-visible{outline:3px solid #c88d42;outline-offset:-4px}
+.implant-motion .motion-play{width:100%;min-height:46px;margin:10px 0 0;padding:10px 12px;border:1px solid #8eaa95;border-radius:12px;background:#edf2e9;color:#25483b;font-weight:700;text-align:center;font-size:15px}
+.implant-motion .motion-actions{margin-top:14px;scroll-margin-bottom:calc(var(--fixed-cta-height, 0px) + 16px)}.implant-motion .motion-actions .cta{width:100%;justify-content:center;text-align:center;white-space:normal;min-height:52px}.implant-motion .motion-microcopy,.implant-motion .motion-error{margin:10px 0 0;color:#486553;font-size:13px;line-height:1.5}
+.implant-motion .motion-steps{grid-area:steps;min-width:0;margin:0;color:#315b44}.implant-motion .motion-steps h3{font-size:17px;margin-bottom:10px}.implant-motion .motion-steps ol{padding-left:23px;margin:0;font-size:15px;line-height:1.55;color:#486553}.implant-motion .motion-steps li{padding-left:3px;margin:0 0 8px}.implant-motion .motion-steps strong{color:#203b30}
+@media(max-width:700px){.implant-motion{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "media" "steps";margin-top:26px;padding:18px;gap:20px;border-radius:16px}.implant-motion .motion-media{width:min(100%,285px)}.implant-motion .motion-intro h2{font-size:clamp(30px,8vw,40px)}.implant-motion .motion-steps ol{font-size:15px}}
+
 </style></head><body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="/" aria-label="Rebeca Amaral, site da clínica"><strong>Rebeca Amaral</strong><small>Centro de Implantes</small></a><nav class="nav" aria-label="Navegação principal"><a href="#diagnostico">Planejamento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Como chegar</a><a class="cta" href="https://wa.me/5522992152206?text=Ol%C3%A1%2C%20vim%20pela%20experi%C3%AAncia%20de%20implantes%20do%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Rebeca%20Amaral." data-cta="header" data-source="cta_direto" data-wa="true">Agendar consulta</a></nav></div></header>
 <main id="conteudo">
@@ -141,6 +152,18 @@ main section[id],#mapa,#conteudo{scroll-margin-top:18px}
 <button class="situation" type="button" data-situation="fixed" aria-pressed="false"><strong>Quero uma prótese fixa</strong><span>Quero saber o que deve ser avaliado para essa possibilidade.</span><span class="arrow" aria-hidden="true">↗</span></button>
 <button class="situation" type="button" data-situation="second" aria-pressed="false"><strong>Já recebi um plano e quero uma segunda leitura</strong><span>Quero entender as etapas e alternativas antes de decidir.</span><span class="arrow" aria-hidden="true">↗</span></button></div>
 <div class="personal-copy"><p id="personalText" aria-live="polite">Escolha uma situação para entender o que pode ser avaliado na sua consulta.</p><a class="cta " href="#mapa" data-cta="segmentation_map" data-source="map">Mapear meu caso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+
+<section class="implant-motion" id="implantMotion" aria-labelledby="implantMotionTitle">
+  <div class="motion-intro"><p class="label">Entenda antes de decidir</p><h2 id="implantMotionTitle">Como funciona um implante, etapa por etapa</h2><p class="lead">Em 30 segundos, veja o caminho do implante: avaliação do caso, planejamento, instalação, cicatrização e integração ao osso e, por fim, a coroa sobre o implante. Cada caso é avaliado individualmente antes de qualquer indicação.</p></div>
+  <div class="motion-media">
+    <div class="motion-frame"><video id="implantMotionVideo" width="540" height="960" controls playsinline preload="none" loading="lazy" poster="/assets/dra-rebeca-motion-implante-poster.jpg" aria-label="Assistir: como funciona um implante, 30 segundos" tabindex="0" src="/assets/dra-rebeca-implante-motion-vertical-30s-whatsapp.mp4">Leia as etapas textuais abaixo.</video><img id="implantMotionFallback" class="motion-poster-fallback" src="/assets/dra-rebeca-motion-implante-poster.jpg" alt="Implante dentário: como funciona?" width="720" height="1280" loading="lazy" decoding="async" hidden></div>
+    <button id="implantMotionPlay" class="motion-play" type="button" aria-controls="implantMotionVideo" aria-label="Assistir: como funciona um implante, 30 segundos" hidden>▶ Assistir ao vídeo · 30 segundos</button>
+    <p id="implantMotionError" class="motion-error" role="status" hidden>Não foi possível reproduzir o vídeo. Você pode entender todas as etapas no texto desta seção.</p>
+    <div class="motion-actions" id="implantMotionActions"><a class="cta" href="#mapa" id="implantMotionCta" data-cta="implant_motion_map" data-source="motion">Quero entender meu caso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p class="motion-microcopy">Responda ao Mapa do meu caso e, se desejar, envie o resumo organizado para a recepção. Isso não é diagnóstico online nem reserva de horário.</p></div>
+  </div>
+  <div class="motion-steps"><h3>As cinco etapas</h3><ol><li><strong>Avaliação do caso</strong> — osso, gengiva, mordida e alternativas são estudados.</li><li><strong>Planejamento</strong> — a posição do implante e a prótese futura são definidas antes da cirurgia.</li><li><strong>Instalação do implante</strong> — o pino é colocado no osso.</li><li><strong>Cicatrização e integração</strong> — o implante se integra ao osso antes de receber carga definitiva, conforme a avaliação do caso.</li><li><strong>Coroa sobre o implante</strong> — a parte visível do dente é instalada sobre o componente.</li></ol></div>
+</section>
+
 <div class="map-panel" id="mapa" aria-label="Mapa do meu caso"><div class="map-inner">
 <div id="mapIntro"><p class="label">Uma conversa começa aqui</p><h3>Mapa do meu caso</h3><p>Em 60 a 90 segundos, organize suas dúvidas para a consulta. São cinco perguntas simples, sem diagnóstico online ou indicação de tratamento.</p><p class="privacy"><strong>Sua privacidade importa.</strong> As respostas ficam apenas na memória desta página e não são armazenadas pela ferramenta nem enviadas a serviços de métricas. Você pode pular perguntas, sair ou ir direto ao WhatsApp. Se quiser compartilhar o resumo, pediremos sua autorização antes de abrir o WhatsApp.</p><button class="cta" id="startMap" type="button">Entendi, quero começar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
 <div id="mapQuestions" hidden><div class="progress-top"><span id="stepText">Pergunta 1 de 5</span><span id="stepPercent">20%</span></div><div id="progressTrack" class="progress-track" role="progressbar" aria-label="Progresso das perguntas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span id="progressFill"></span></div><h3 id="questionTitle" tabindex="-1"></h3><p id="questionHint"></p><div id="answerList" class="answers" role="radiogroup" aria-labelledby="questionTitle"></div><div class="map-controls"><button id="mapBack" type="button" class="cta secondary">Voltar</button><button id="mapNext" type="button" class="cta">Continuar</button></div></div>
@@ -213,6 +236,36 @@ if(!reduced.matches)setInterval(()=>{if(document.hidden||!proofEl.getClientRects
 /* First-party measurement hooks. Never attach answers, names, selected categories, clinical concerns, or contact data to analytics. No analytics SDK is loaded by this page. */
 const allowedMeta=new Set(['scene','source','placement','step','reason','method']);
 function track(event,meta={}){if(event==='implant_whatsapp_click')proofEvent('whatsapp');const entry={event,page:'/'};for(const [key,val] of Object.entries(meta)){if(allowedMeta.has(key)&&(typeof val==='number'||typeof val==='string'))entry[key]=val}try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(entry)}catch(_){}}
+
+/* Anonymous implant motion metrics. No identifiers, cookies, answers, or external SDK.
+   Cohort is frozen when a Map journey begins, so start and completion are comparable. */
+const implantMotionSection=$('implantMotion'),implantMotionVideo=$('implantMotionVideo'),implantMotionPlay=$('implantMotionPlay');
+const motionEvents=new Set();let motionSeen=false,motionPlayed=false,motionWatched=false,motionMapCohort='motion_unseen';
+function motionRecord(event,value='',once=true){
+  const key=event+(value?':'+value:'');
+  if(once&&motionEvents.has(key))return;
+  if(once)motionEvents.add(key);
+  const meta=event==='implant_motion_progress'?{step:Number(value)}:event==='implant_motion_play'?{source:'manual'}:value?{method:value}:{};
+  track(event,meta);
+  if(location.origin==='https://drarebecamaral.com.br')fetch('/api/implant-motion-event',{method:'POST',headers:{'Content-Type':'text/plain'},body:key,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+}
+function motionView(){if(motionSeen)return;motionSeen=true;motionRecord('implant_motion_view')}
+function motionCohort(){return motionWatched?'motion_watched':motionPlayed?'motion_partial':motionSeen?'motion_not_played':'motion_unseen'}
+function motionCoverage(){const duration=implantMotionVideo.duration;if(!Number.isFinite(duration)||duration<=0)return 0;let seconds=0;for(let i=0;i<implantMotionVideo.played.length;i++)seconds+=implantMotionVideo.played.end(i)-implantMotionVideo.played.start(i);return Math.min(1,seconds/duration)}
+function motionProgress(){const covered=motionCoverage();for(const mark of [25,50,75])if(covered>=mark/100)motionRecord('implant_motion_progress',String(mark));return covered}
+function motionSyncButton(){const paused=implantMotionVideo.paused||implantMotionVideo.ended;implantMotionPlay.textContent=paused?'▶ Assistir ao vídeo · 30 segundos':'Pausar vídeo';implantMotionPlay.setAttribute('aria-label',paused?'Assistir: como funciona um implante, 30 segundos':'Pausar vídeo')}
+function motionFailure(){implantMotionVideo.hidden=true;implantMotionPlay.hidden=true;$('implantMotionFallback').hidden=false;$('implantMotionError').hidden=false}
+implantMotionPlay.hidden=false;
+implantMotionPlay.addEventListener('click',()=>{if(implantMotionVideo.paused||implantMotionVideo.ended)implantMotionVideo.play().catch(()=>{if(implantMotionVideo.error)motionFailure()});else implantMotionVideo.pause()});
+implantMotionVideo.addEventListener('playing',()=>{motionView();motionPlayed=true;motionRecord('implant_motion_play','manual');motionSyncButton()});
+implantMotionVideo.addEventListener('pause',motionSyncButton);
+implantMotionVideo.addEventListener('timeupdate',motionProgress);
+implantMotionVideo.addEventListener('ended',()=>{if(motionProgress()>=.95){motionWatched=true;motionRecord('implant_motion_complete','watched')}motionSyncButton()});
+implantMotionVideo.addEventListener('error',motionFailure);
+if(implantMotionVideo.error)motionFailure();
+$('implantMotionCta').addEventListener('click',()=>{motionView();motionRecord('implant_motion_cta_click')});
+if('IntersectionObserver'in window){const motionObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){motionView();motionObserver.disconnect()}},{threshold:0.01});motionObserver.observe(implantMotionSection)}else{const checkMotionView=()=>{const r=implantMotionSection.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){motionView();window.removeEventListener('scroll',checkMotionView)}};window.addEventListener('scroll',checkMotionView,{passive:true});checkMotionView()}
+
 /* Individual choice counters are kept only in this closure, in memory, never exported or persisted. */
 const privateCounts={situations:Object.create(null),objections:Object.create(null)};
 const count=(bucket,key)=>{privateCounts[bucket][key]=(privateCounts[bucket][key]||0)+1};
@@ -251,7 +304,7 @@ function renderQuestion(){view('questions');const q=questions[step];$('stepText'
 const opts=[...q.options,['skip','Prefiro não responder']];
 for(const [value,label] of opts){const row=document.createElement('label');row.className='answer';const input=document.createElement('input');input.type='radio';input.name='mapAnswer';input.value=value;input.checked=answers[step]===value;input.addEventListener('change',()=>{answers[step]=value;if(step===0&&cases[value])updateSituation(value);if(step===0&&value==='skip')updateSituation(null);$('mapNext').disabled=false});const span=document.createElement('span');span.textContent=label;row.append(input,span);$('answerList').append(row)}
 $('mapBack').disabled=step===0;$('mapNext').disabled=answers[step]===null;$('mapNext').textContent=step===questions.length-1?'Ver meu resumo':'Continuar';track('implant_map_step_view',{step:step+1});focusQuestion()}
-function startMap(){if(!started){started=true;track('implant_map_start',{source:'map'})}if(!activeJourney)activeJourney=true;complete=false;if(selected&&answers[0]===null)answers[0]=selected;step=0;renderQuestion()}
+function startMap(){if(!started){started=true;track('implant_map_start',{source:'map'});motionMapCohort=motionCohort();motionRecord('implant_map_start',motionMapCohort,false)}if(!activeJourney)activeJourney=true;complete=false;if(selected&&answers[0]===null)answers[0]=selected;step=0;renderQuestion()}
 $('startMap').addEventListener('click',startMap);
 $('mapNext').addEventListener('click',()=>{if(answers[step]===null)return;track('implant_map_step_complete',{step:step+1});if(step<questions.length-1){step++;renderQuestion()}else renderResult(true)});
 $('mapBack').addEventListener('click',()=>{if(step>0){step--;renderQuestion()}});
@@ -285,7 +338,7 @@ const message=['Olá, vim pela experiência de implantes do site.',narrative,'Go
 return{evaluation,bring:bring+plan,questionsOut:[concern?.question||'Quais opções podem fazer sentido para mim e o que precisa ser estudado antes de indicar um tratamento?'],message}
 }
 function fillList(id,items){const el=$(id);el.replaceChildren();for(const item of items){const li=document.createElement('li');li.textContent=item;el.append(li)}}
-function renderResult(finished){view('result');const s=getSummary();fillList('summaryEvaluation',s.evaluation);$('summaryBring').textContent=s.bring;fillList('summaryQuestions',s.questionsOut);$('messagePreview').textContent=s.message;clearConsent();if(finished){activeJourney=false;complete=true;track('implant_map_complete',{source:'map'});$('resultTitle').focus({preventScroll:true})}}
+function renderResult(finished){view('result');const s=getSummary();fillList('summaryEvaluation',s.evaluation);$('summaryBring').textContent=s.bring;fillList('summaryQuestions',s.questionsOut);$('messagePreview').textContent=s.message;clearConsent();if(finished){activeJourney=false;complete=true;track('implant_map_complete',{source:'map'});motionRecord('implant_map_complete',motionMapCohort,false);$('resultTitle').focus({preventScroll:true})}}
 $('sendConsent').addEventListener('change',syncSendConsent);
 $('sendSummary').addEventListener('click',()=>{if(!$('sendConsent').checked||phase!=='result')return;track('implant_cta_click',{source:'triagem',placement:'map_result'});track('implant_whatsapp_click',{source:'triagem',placement:'map_result'});window.location.href=makeWA(getSummary().message)});
 $('editAnswers').addEventListener('click',()=>{step=0;activeJourney=true;complete=false;renderQuestion()});
@@ -307,7 +360,9 @@ function measureFixedCta(){
 }
 function updateFixedCta(){
   const vh=innerHeight||document.documentElement.clientHeight||800;
-  const clear=closingSection.getBoundingClientRect().top<=vh+8;
+  const motionActionRect=$('implantMotionActions').getBoundingClientRect(),barRect=fixedCta.getBoundingClientRect();
+  const overlapsMotion=barRect.width>0&&barRect.height>0&&motionActionRect.bottom>barRect.top&&motionActionRect.top<barRect.bottom&&motionActionRect.right>barRect.left&&motionActionRect.left<barRect.right;
+  const clear=closingSection.getBoundingClientRect().top<=vh+8||overlapsMotion;
   fixedCta.classList.toggle('cta-clear',clear);
   if(clear){fixedCta.setAttribute('aria-hidden','true');fixedCta.inert=true}
   else{fixedCta.removeAttribute('aria-hidden');fixedCta.inert=false}
