@@ -240,13 +240,13 @@ function track(event,meta={}){if(event==='implant_whatsapp_click')proofEvent('wh
 /* Anonymous implant motion metrics. No identifiers, cookies, answers, or external SDK.
    Cohort is frozen when a Map journey begins, so start and completion are comparable. */
 const implantMotionSection=$('implantMotion'),implantMotionVideo=$('implantMotionVideo'),implantMotionPlay=$('implantMotionPlay');
-const motionEvents=new Set();let motionSeen=false,motionPlayed=false,motionWatched=false,motionMapCohort='motion_unseen';
+const motionEvents=new Set();let motionSeen=false,motionPlayed=false,motionWatched=false,motionMapCompleted=false,motionMapCohort='motion_unseen';
 function motionRecord(event,value='',once=true){
   const key=event+(value?':'+value:'');
   if(once&&motionEvents.has(key))return;
   if(once)motionEvents.add(key);
   const meta=event==='implant_motion_progress'?{step:Number(value)}:event==='implant_motion_play'?{source:'manual'}:value?{method:value}:{};
-  track(event,meta);
+  if(!event.startsWith('implant_map_'))track(event,meta);
   if(location.origin==='https://drarebecamaral.com.br')fetch('/api/implant-motion-event',{method:'POST',headers:{'Content-Type':'text/plain'},body:key,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
 }
 function motionView(){if(motionSeen)return;motionSeen=true;motionRecord('implant_motion_view')}
@@ -304,7 +304,7 @@ function renderQuestion(){view('questions');const q=questions[step];$('stepText'
 const opts=[...q.options,['skip','Prefiro não responder']];
 for(const [value,label] of opts){const row=document.createElement('label');row.className='answer';const input=document.createElement('input');input.type='radio';input.name='mapAnswer';input.value=value;input.checked=answers[step]===value;input.addEventListener('change',()=>{answers[step]=value;if(step===0&&cases[value])updateSituation(value);if(step===0&&value==='skip')updateSituation(null);$('mapNext').disabled=false});const span=document.createElement('span');span.textContent=label;row.append(input,span);$('answerList').append(row)}
 $('mapBack').disabled=step===0;$('mapNext').disabled=answers[step]===null;$('mapNext').textContent=step===questions.length-1?'Ver meu resumo':'Continuar';track('implant_map_step_view',{step:step+1});focusQuestion()}
-function startMap(){if(!started){started=true;track('implant_map_start',{source:'map'});motionMapCohort=motionCohort();motionRecord('implant_map_start',motionMapCohort,false)}if(!activeJourney)activeJourney=true;complete=false;if(selected&&answers[0]===null)answers[0]=selected;step=0;renderQuestion()}
+function startMap(){if(!started){started=true;motionMapCohort=motionCohort();motionMapCompleted=false;track('implant_map_start',{source:'map',method:motionMapCohort});motionRecord('implant_map_start',motionMapCohort,false)}if(!activeJourney)activeJourney=true;complete=false;if(selected&&answers[0]===null)answers[0]=selected;step=0;renderQuestion()}
 $('startMap').addEventListener('click',startMap);
 $('mapNext').addEventListener('click',()=>{if(answers[step]===null)return;track('implant_map_step_complete',{step:step+1});if(step<questions.length-1){step++;renderQuestion()}else renderResult(true)});
 $('mapBack').addEventListener('click',()=>{if(step>0){step--;renderQuestion()}});
@@ -338,7 +338,7 @@ const message=['Olá, vim pela experiência de implantes do site.',narrative,'Go
 return{evaluation,bring:bring+plan,questionsOut:[concern?.question||'Quais opções podem fazer sentido para mim e o que precisa ser estudado antes de indicar um tratamento?'],message}
 }
 function fillList(id,items){const el=$(id);el.replaceChildren();for(const item of items){const li=document.createElement('li');li.textContent=item;el.append(li)}}
-function renderResult(finished){view('result');const s=getSummary();fillList('summaryEvaluation',s.evaluation);$('summaryBring').textContent=s.bring;fillList('summaryQuestions',s.questionsOut);$('messagePreview').textContent=s.message;clearConsent();if(finished){activeJourney=false;complete=true;track('implant_map_complete',{source:'map'});motionRecord('implant_map_complete',motionMapCohort,false);$('resultTitle').focus({preventScroll:true})}}
+function renderResult(finished){view('result');const s=getSummary();fillList('summaryEvaluation',s.evaluation);$('summaryBring').textContent=s.bring;fillList('summaryQuestions',s.questionsOut);$('messagePreview').textContent=s.message;clearConsent();if(finished){activeJourney=false;complete=true;if(!motionMapCompleted){motionMapCompleted=true;track('implant_map_complete',{source:'map',method:motionMapCohort});motionRecord('implant_map_complete',motionMapCohort,false)};$('resultTitle').focus({preventScroll:true})}}
 $('sendConsent').addEventListener('change',syncSendConsent);
 $('sendSummary').addEventListener('click',()=>{if(!$('sendConsent').checked||phase!=='result')return;track('implant_cta_click',{source:'triagem',placement:'map_result'});track('implant_whatsapp_click',{source:'triagem',placement:'map_result'});window.location.href=makeWA(getSummary().message)});
 $('editAnswers').addEventListener('click',()=>{step=0;activeJourney=true;complete=false;renderQuestion()});
