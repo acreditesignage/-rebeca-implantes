@@ -12,6 +12,9 @@ assert(html.includes('if(implantMotionVideo.ended)implantMotionVideo.currentTime
 assert(section.includes('controls playsinline preload="none"')&&!/\bautoplay\b/.test(section),'Manual playback only');
 for(const label of ['Avaliação do caso','Planejamento','Instalação do implante','Cicatrização e integração','Coroa sobre o implante','Quero entender meu caso'])assert(section.includes(label),'Missing '+label);
 for(const f of [video,poster])assert(fs.existsSync('.'+f),'RELEASE BLOCKER: missing reviewed media '+f);
+const sha256=f=>require('node:crypto').createHash('sha256').update(fs.readFileSync('.'+f)).digest('hex');
+assert.equal(sha256(video),'185aa4b847d3e8fcc6d2f2349c41cff9c0c0112bb5a864d5088c3d5c7f5b8c11','Original reviewed video integrity');
+assert.equal(sha256(poster),'8d7cdcac5a73622ec8b5ae449ac1d21646cab280032163e1ff4ad951a46f2872','Original reviewed poster integrity');
 assert(fs.statSync('.'+video).size<1100000,'Video exceeds budget');
 assert(fs.statSync('.'+poster).size<80000,'Poster exceeds budget');
 const port=34579;
