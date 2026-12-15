@@ -7,6 +7,8 @@ const video='/assets/dra-rebeca-implante-motion-vertical-30s-whatsapp.mp4',poste
 const html=fs.readFileSync('experiencia-implantes/index.html','utf8');
 assert(html.indexOf('id="situacoes"')<html.indexOf('id="implantMotion"')&&html.indexOf('id="implantMotion"')<html.indexOf('id="mapa"'),'Motion placement');
 const section=html.slice(html.indexOf('id="implantMotion"'),html.indexOf('id="mapa"'));
+assert(html.includes("implantMotionSection.querySelector('.motion-media').getBoundingClientRect()"),'Floating CTA must protect entire media area, not only inline CTA');
+assert(html.includes('if(implantMotionVideo.ended)implantMotionVideo.currentTime=0'),'Explicit replay must restart at zero');
 assert(section.includes('controls playsinline preload="none"')&&!/\bautoplay\b/.test(section),'Manual playback only');
 for(const label of ['Avaliação do caso','Planejamento','Instalação do implante','Cicatrização e integração','Coroa sobre o implante','Quero entender meu caso'])assert(section.includes(label),'Missing '+label);
 for(const f of [video,poster])assert(fs.existsSync('.'+f),'RELEASE BLOCKER: missing reviewed media '+f);
