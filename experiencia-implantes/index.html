@@ -256,7 +256,7 @@ function motionProgress(){const covered=motionCoverage();for(const mark of [25,5
 function motionSyncButton(){const paused=implantMotionVideo.paused||implantMotionVideo.ended;implantMotionPlay.textContent=paused?'▶ Assistir ao vídeo · 30 segundos':'Pausar vídeo';implantMotionPlay.setAttribute('aria-label',paused?'Assistir: como funciona um implante, 30 segundos':'Pausar vídeo')}
 function motionFailure(){implantMotionVideo.hidden=true;implantMotionPlay.hidden=true;$('implantMotionFallback').hidden=false;$('implantMotionError').hidden=false}
 implantMotionPlay.hidden=false;
-implantMotionPlay.addEventListener('click',()=>{if(implantMotionVideo.paused||implantMotionVideo.ended)implantMotionVideo.play().catch(()=>{if(implantMotionVideo.error)motionFailure()});else implantMotionVideo.pause()});
+implantMotionPlay.addEventListener('click',()=>{if(implantMotionVideo.paused||implantMotionVideo.ended){if(implantMotionVideo.ended)implantMotionVideo.currentTime=0;implantMotionVideo.play().catch(()=>{if(implantMotionVideo.error)motionFailure();else motionSyncButton()})}else implantMotionVideo.pause()});
 implantMotionVideo.addEventListener('playing',()=>{motionView();motionPlayed=true;motionRecord('implant_motion_play','manual');motionSyncButton()});
 implantMotionVideo.addEventListener('pause',motionSyncButton);
 implantMotionVideo.addEventListener('timeupdate',motionProgress);
@@ -360,8 +360,8 @@ function measureFixedCta(){
 }
 function updateFixedCta(){
   const vh=innerHeight||document.documentElement.clientHeight||800;
-  const motionActionRect=$('implantMotionActions').getBoundingClientRect(),barRect=fixedCta.getBoundingClientRect();
-  const overlapsMotion=barRect.width>0&&barRect.height>0&&motionActionRect.bottom>barRect.top&&motionActionRect.top<barRect.bottom&&motionActionRect.right>barRect.left&&motionActionRect.left<barRect.right;
+  const motionMediaRect=implantMotionSection.querySelector('.motion-media').getBoundingClientRect(),barRect=fixedCta.getBoundingClientRect();
+  const overlapsMotion=barRect.width>0&&barRect.height>0&&motionMediaRect.bottom>barRect.top&&motionMediaRect.top<barRect.bottom&&motionMediaRect.right>barRect.left&&motionMediaRect.left<barRect.right;
   const clear=closingSection.getBoundingClientRect().top<=vh+8||overlapsMotion;
   fixedCta.classList.toggle('cta-clear',clear);
   if(clear){fixedCta.setAttribute('aria-hidden','true');fixedCta.inert=true}
