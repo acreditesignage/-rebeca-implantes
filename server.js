@@ -75,8 +75,36 @@ const mimes={
   '.ico':'image/x-icon',
   '.png':'image/png',
   '.jpg':'image/jpeg',
-  '.jpeg':'image/jpeg'
+  '.jpeg':'image/jpeg',
+  '.mp4':'video/mp4'
 };
+
+
+// Binary media shipped as base64 text (connector is UTF-8 only); decoded once and served with Range support.
+const encodedMedia={
+  '/assets/implantes-desejo.mp4':{file:'assets/implantes-desejo.mp4.b64',type:'video/mp4'},
+  '/assets/implantes-desejo-poster.jpg':{file:'assets/implantes-desejo-poster.jpg.b64',type:'image/jpeg'}
+};
+const encodedMediaCache=new Map();
+function serveEncodedMedia(req,res,media){
+  let data=encodedMediaCache.get(media.file);
+  if(!data){
+    try{data=Buffer.from(fs.readFileSync(path.join(root,media.file),'utf8').replace(/\s/g,''),'base64')}
+    catch{res.writeHead(404);return res.end('Not found')}
+    encodedMediaCache.set(media.file,data);
+  }
+  const headers={'Content-Type':media.type,'Cache-Control':'public, max-age=86400','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
+  const range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||'');
+  if(range&&(range[1]||range[2])){
+    let start=range[1]?Number(range[1]):Math.max(0,data.length-Number(range[2]));
+    let end=range[1]&&range[2]?Math.min(Number(range[2]),data.length-1):data.length-1;
+    if(start>end||start>=data.length){res.writeHead(416,{'Content-Range':`bytes */${data.length}`});return res.end()}
+    res.writeHead(206,{...headers,'Content-Range':`bytes ${start}-${end}/${data.length}`,'Content-Length':end-start+1});
+    return res.end(req.method==='HEAD'?undefined:data.subarray(start,end+1));
+  }
+  res.writeHead(200,{...headers,'Content-Length':data.length});
+  return res.end(req.method==='HEAD'?undefined:data);
+}
 
 function fileForRequest(rawUrl){
   let pathname;
@@ -119,6 +147,7 @@ http.createServer((req,res)=>{
     }catch{if(!res.headersSent)contactJson(res,400,{error:'invalid_event'})}})();return;
   }
   if(req.url.split('?')[0]==='/api/odontoflow/contact'){websiteContact(req,res).catch(()=>contactJson(res,503,{error:'unavailable'}));return;}
+  if((req.method==='GET'||req.method==='HEAD')&&encodedMedia[requestPath])return serveEncodedMedia(req,res,encodedMedia[requestPath]);
   const resolved=fileForRequest(req.url);
   if(resolved.status){res.writeHead(resolved.status);return res.end(resolved.status===400?'Bad request':'Forbidden')}
   fs.readFile(resolved.file,(error,data)=>{
