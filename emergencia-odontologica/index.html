@@ -120,10 +120,17 @@ let caso="",nivel="";
 const q1=document.getElementById('q1'),q2=document.getElementById('q2');
 casos.forEach(([t,d])=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<b>${t}</b><span>${d}</span>`;b.onclick=()=>{caso=t.replace(/^\S+\s/,'');show(2)};q1.appendChild(b)});
 niveis.forEach(n=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<b>${n}</b>`;b.onclick=()=>{nivel=n;finish()};q2.appendChild(b)});
-function origemTexto(q){const p=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>q.get(k)).filter(Boolean);if(p.length)return `\n• Origem: ${p.join(' / ')}`;if(q.get('gclid'))return '\n• Origem: google-ads';if(q.get('fbclid'))return '\n• Origem: meta-ads';return ''}
-(function(){const q=new URLSearchParams(location.search);const o=origemTexto(q);if(o){const d=document.getElementById('wa-direto');if(d)d.href='https://wa.me/5522992152206?text='+encodeURIComponent('Olá, estou com uma urgência odontológica e preciso de ajuda.'+o)}})();
+function origemTexto(q){
+  const canal=(q.get('utm_source')||'').trim().toLowerCase();
+  if (/^(instagram|ig|insta)(?:$|[_ .-])/.test(canal)) return 'Vim pela página do Instagram.';
+  if (/^(facebook|fb)(?:$|[_ .-])/.test(canal)) return 'Vim pela página do Facebook.';
+  if (canal==='google'||q.get('gclid')) return 'Vim pelo Google.';
+  if (canal==='meta'||q.get('fbclid')) return 'Vim por um link da Meta.';
+  return '';
+}
+(function(){const q=new URLSearchParams(location.search);const o=origemTexto(q);if(o){const d=document.getElementById('wa-direto');if(d)d.href='https://wa.me/5522992152206?text='+encodeURIComponent('Olá, estou com uma urgência odontológica e preciso de ajuda. '+o)}})();
 function show(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');document.getElementById('triagem').scrollIntoView({behavior:'smooth'})}
-function finish(){const q=new URLSearchParams(location.search);const origem=origemTexto(q);const msg=`Olá, estou com uma urgência odontológica e vim pela página de emergência.\n\n• O que aconteceu: ${caso}\n• Como está agora: ${nivel}${origem}\n\nVocês conseguem me orientar sobre o encaixe para avaliação?`;
+function finish(){const q=new URLSearchParams(location.search);const origem=origemTexto(q);const msg=`Olá, estou com uma urgência odontológica. ${origem || 'Vim pela página de emergência.'}\n\n• O que aconteceu: ${caso}\n• Como está agora: ${nivel}\n\nVocês conseguem me orientar sobre o encaixe para avaliação?`;
 document.getElementById('resumo').textContent=`Seu caso: ${caso.toLowerCase()} — ${nivel.toLowerCase()}. A mensagem já vai montada assim para a equipe:`;
 document.getElementById('wa').href='https://wa.me/5522992152206?text='+encodeURIComponent(msg);show(3)}
 </script></body></html>
