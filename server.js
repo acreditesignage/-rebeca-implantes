@@ -64,6 +64,11 @@ async function websiteContact(req,res){
 
 const root=path.resolve(__dirname);
 const officialHost='drarebecamaral.com.br';
+// Metricool website tracking (authorized by Thiago, 01/01/2027). Injected into
+// every HTML page served on the official domain only, so staging/preview
+// hosts never pollute the clinic's analytics.
+const metricoolHash='7ab102b416b999eafc9949d99a889f68';
+const metricoolTag='<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"'+metricoolHash+'"})});</script>';
 const mimes={
   '.html':'text/html; charset=utf-8',
   '.css':'text/css; charset=utf-8',
@@ -160,7 +165,14 @@ http.createServer((req,res)=>{
       'Referrer-Policy':'strict-origin-when-cross-origin'
     };
     if((host&&host!==officialHost)||requestPath==='/site-anterior/'||requestPath==='/site-anterior')headers['X-Robots-Tag']='noindex, nofollow';
+    let body=data;
+    if(ext==='.html'&&host===officialHost){
+      const html=data.toString('utf8');
+      if(!html.includes(metricoolHash)){
+        body=Buffer.from(/<\/head>/i.test(html)?html.replace(/<\/head>/i,metricoolTag+'</head>'):metricoolTag+html,'utf8');
+      }
+    }
     res.writeHead(200,headers);
-    res.end(data);
+    res.end(req.method==='HEAD'?undefined:body);
   });
 }).listen(process.env.PORT||3000,()=>console.log('Rebeca Hub running'));
